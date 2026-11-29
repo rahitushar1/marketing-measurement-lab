@@ -1,8 +1,17 @@
 # Marketing Measurement Lab — Project Status
 
-Last verified: 2026-11-28
-**Portfolio technical focus:** M3 exploratory public release and M4 exploratory implementation complete; full scientific gates remain open. M5 geo-incrementality and M6 triangulation are the immediate priorities.
+Last verified: 2026-11-29
+**Portfolio technical focus:** All three observed-data exploratory methods executed; M3 public, M4/M5 release pending. Freeze M5 and complete blind M6 before truth reveal; scientific gates remain open.
 **Foundation track:** M0 continues in progress; native Projects board and V2 source integration are not complete.
+
+## 2026-11-29 — M5 observed-data analysis executed; blind M6 next
+
+- Owner-executed Colab results documented in 05_INCREMENTALITY_TO_HQ_HANDOFF(1).md; saved M5 notebook and freeze/export files not supplied or verified. No independent rerun.
+- Existing synthetic V2 randomized Social normal vs holdout: 24 pairs / 48 geos, baseline 2025-02-24 through 2025-06-15, pulse 2025-06-16 through 2025-09-21, follow-up through 2025-10-05 (inclusive). All-order revenue, 112-day post window. No exclusions reported. Aggregate holdout Social delivery zero during pulse.
+- Primary chosen before post revenue inspection: unadjusted paired difference; fixed-coefficient additive paired DiD is sensitivity only. Historical median unadjusted MDE 7.91%; no consistent precision improvement from adjustment. Keep primary designation regardless of significance or truth proximity.
+- Primary: $28,926 incremental revenue (24-geo equivalent scale), observed +5.30% lift, 95% revenue CI [-$5,950.98, $63,802.98], paired t p=.0997; within-pair sign-flip RI p=.098609 (100,000 draws, seed 42). DiD sensitivity: $65,589.69, CI [$28,564.50, $102,614.88], p=.0013. Adjustment increases estimate, not precision. Pulse Social spend contrast $11,670.35; primary/sensitivity iROAS 2.48x/5.62x, approximate 95% CIs [-0.53,5.48]/[2.51,8.73]. Full-window spend $11,760; iROAS 2.46x/5.58x. Primary inconclusive at two-sided alpha .05, not proof of zero effect.
+- **Owner-directed next sequence:** dedicated Ground Truth Reveal & Measurement Triangulation chat: verify/save observed notebook and freeze exports; perform blind M6 triangulation and record decision, confidence and testable expectations; only then unseal truth for aligned M5 validation and post-reveal evaluation. Preserve original decision and estimators; label post hoc analyses. No truth opened or triangulation performed in HQ. Do not average unlike ROAS metrics, infer other channels' causal returns from Social holdout, or claim live campaign results.
+- Remaining: confirm timestamped freeze and notebook; essential pair-level delivery/coverage checks; repair stale cells and clean rerun for release; aligned truth evaluation; M6 blind decision and post-reveal review. M5 #8 and M6 #9 remain open. No regeneration, rematching, estimator shopping or mandatory MMM refit before interview-ready core.
 
 ## 2026-11-28 — M4 exploratory MTA executed; M5 is next priority
 
@@ -42,7 +51,7 @@ Last verified: 2026-11-28
 - **M0 historical V2 audit:** **COMPLETED** for archive recovery, saved and regenerated pilot QA, full multi-world validation, full-release byte reproduction. **Source integration into GitHub remains a separate M1 task** under [Issue #4](https://github.com/rahitushar1/marketing-measurement-lab/issues/4).
 - **Scientific limitations:** tests establish internal synthetic invariants, not real-market realism, model parameter recovery, lack of interference, or production deployment.
 - **ChatGPT UI Project instructions:** collaboration file read; UI application was not independently verified.
-- **MMM:** Exploratory fit and public-input fast restoration verified 2026-11-22 (see current update above). **MTA:** saved exploratory execution inspected; independent clean run/public release pending. **Geo-experiment estimates:** pending.
+- **MMM:** Exploratory fit and public-input fast restoration verified 2026-11-22 (see current update above). **MTA:** saved exploratory execution inspected; independent clean run/public release pending. **Geo-experiment estimates:** owner-executed observed results recorded; freeze, clean run and truth validation pending.
 
 ## Milestone table
 | Milestone | State | Next gate |
@@ -52,16 +61,15 @@ Last verified: 2026-11-28
 | M2 QA automation | **Prior V2 QA verified, CI not implemented** | Review independent tests and establish CI |
 | M3 MMM | **In progress — public fast restoration verified** | Resolve convergence, independent full refit, aligned synthetic truth evaluation |
 | M4 MTA | **Exploratory execution complete; scientific gate open** | Correct cell-order bug, clean rerun, portable release |
-| M5 Incrementality | **Next — P0** | Freeze design, estimate randomized Social lift and iROAS |
-| M6 Triangulation | **Next after M5 — P0** | Align estimands, uncertainty, synthetic truth and decision case |
+| M5 Incrementality | **Observed analysis executed; validation open** | Confirm freeze, then truth comparison after blind M6 |
+| M6 Triangulation | **Next — P0** | Blind evidence alignment and frozen decision, then reveal and evaluate |
 | M7 Publication + practitioner feedback | **In progress** | M3 merged; prepare M4/M5/M6 portfolio and interview narrative |
 
 ## Priority queue
-1. **P0:** [M5 geo incrementality #8](https://github.com/rahitushar1/marketing-measurement-lab/issues/8): existing 24 randomized pairs, Social on/off; freeze analyst-visible plan, paired inference, uncertainty, spend contrast, then aligned truth.
-2. **P0:** [M6 triangulation #9](https://github.com/rahitushar1/marketing-measurement-lab/issues/9): compare historical MMM and MTA with experiment evidence without equating estimands; prepare interview-ready decision case.
-3. **P1:** [M4 #7](https://github.com/rahitushar1/marketing-measurement-lab/issues/7): minimal notebook repair, clean rerun, portability and release after review. No additional attribution optimization required for immediate core milestone.
-4. **P1:** [M7 #10](https://github.com/rahitushar1/marketing-measurement-lab/issues/10): publish reviewed exploratory evidence and prepare interview summary; preserve limitations.
-5. **Deferred:** [M3 #6](https://github.com/rahitushar1/marketing-measurement-lab/issues/6) full convergence/refit and truth validation; [M1 #4](https://github.com/rahitushar1/marketing-measurement-lab/issues/4) V2 source integration, [M2 #5](https://github.com/rahitushar1/marketing-measurement-lab/issues/5) CI and [M0 #3](https://github.com/rahitushar1/marketing-measurement-lab/issues/3) Projects board.
+1. **P0:** Confirm M5 freeze and saved notebook; [M6 #9](https://github.com/rahitushar1/marketing-measurement-lab/issues/9) blind triangulation, commit decision/uncertainty before truth.
+2. **P0:** [M5 #8](https://github.com/rahitushar1/marketing-measurement-lab/issues/8) aligned truth validation and M6 post-reveal evaluation in dedicated chat; interview narrative.
+3. **P1:** M4/M5 minimal notebook repair, clean rerun and portable release; [M7 #10](https://github.com/rahitushar1/marketing-measurement-lab/issues/10) reviewed portfolio.
+4. **Deferred:** Expanded attribution optimization, M3 full convergence/refit, M1 V2 source import, M2 CI, M0 Projects board. No new data generation.
 
 ## Durable documents
 - [Charter](PROJECT_CHARTER.md), [roadmap](ROADMAP.md), [acceptance criteria](ACCEPTANCE_CRITERIA.md)
