@@ -1,6 +1,6 @@
 # Verification and Evidence Register
 
-Last reviewed: 2026-11-28
+Last reviewed: 2026-11-29
 
 This register links claims to artifacts that can independently support them. A statement in chat is not verification.
 
@@ -9,7 +9,7 @@ This register links claims to artifacts that can independently support them. A s
 | E-001 | Public repository, README and collaboration instructions exist | GitHub repository and main-branch file history | Verified repository foundation only |
 | E-002 | Historical synthetic generator can run | Recovered V2 archive, fresh pilot generation; see E-005/E-007 | **Pilot and complete release regeneration verified; 21/21 files identical** |
 | E-003 | Historical V2 QA suite runs and passes its defined rules | New release/pilot QA runs; see E-006/E-008 | **40/40 each verified; broader scientific validation outstanding** |
-| E-004 | MMM, MTA and experiment pipelines | See E-012 for Meridian fast restoration and E-013 for saved MTA execution; geo-experiment analysis pending | **MMM fast restoration verified; MTA saved outputs inspected; scientific gates open** |
+| E-004 | MMM, MTA and experiment pipelines | See E-012 for Meridian fast restoration and E-013 for saved MTA execution; E-014 for owner-reported observed geo experiment | **Three methods executed; M5 notebook/export unverified; scientific gates open** |
 
 ## Required evidence for technical completion
 - Exact commit/reference, environment or lockfile, seed, and reproduction command.
@@ -55,3 +55,9 @@ Full commands, environment and detailed qualifications: [Synthetic V2 audit](SYN
 - Observed 51 code cells with saved outputs, zero stored error outputs; 226,387 completed Markov episodes (75,515 converting); 86,450 identity-linked purchases of 125,056. Cell 48 shows attributed ROAS by ten specifications; cell 50 reports 18 CSV exports. Source and saved outputs inspected, not independently executed; CSV bytes not supplied.
 - Confirmed cell 33 assigns `orders = list(permutations(paid_channels))`; cell 38 requires `orders.dropna()`; cell 39 repairs the ledger and ran earlier than cell 38. Therefore saved outputs are not a clean top-to-bottom reproducibility proof. Fix and clean run required; clarify tie handling and distinct Markov/heuristic episode definitions before publication.
 - Notebook reports accounting and internal-consistency checks, but neither those checks nor assigned revenue establish causality. M4 exploratory execution accepted; [issue #7](https://github.com/rahitushar1/marketing-measurement-lab/issues/7) stays open. Next: M5 under [issue #8](https://github.com/rahitushar1/marketing-measurement-lab/issues/8).
+
+## E-014 — M5 observed-data handoff reviewed (2026-11-29)
+
+- Evidence: owner-supplied 05_INCREMENTALITY_TO_HQ_HANDOFF(1).md, reported Colab outputs and 24 pair-level revenue differences. Original notebook and timestamped JSON/CSV freeze not supplied; no independent execution. See [status](STATUS.md) for numerical results and design.
+- Primary unadjusted paired mean difference fixed before post outcomes; paired additive DiD sensitivity only. Primary $28,926, paired t p=.0997, sign-flip RI p=.098609; DiD $65,589.69, p=.0013. Pulse iROAS 2.48x vs 5.62x. Aggregate delivery and post panel checks reported; pair-level checks/clean run remain pending.
+- No truth accessed in HQ. Freeze observed outputs and blind triangulation decision before reveal; one aligned truth comparison is not repeated-sampling coverage. Preserve both original estimators and decision. M5/M6 remain open.
