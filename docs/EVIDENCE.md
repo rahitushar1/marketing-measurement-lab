@@ -1,6 +1,6 @@
 # Verification and Evidence Register
 
-Last reviewed: 2026-11-22
+Last reviewed: 2026-11-28
 
 This register links claims to artifacts that can independently support them. A statement in chat is not verification.
 
@@ -9,7 +9,7 @@ This register links claims to artifacts that can independently support them. A s
 | E-001 | Public repository, README and collaboration instructions exist | GitHub repository and main-branch file history | Verified repository foundation only |
 | E-002 | Historical synthetic generator can run | Recovered V2 archive, fresh pilot generation; see E-005/E-007 | **Pilot and complete release regeneration verified; 21/21 files identical** |
 | E-003 | Historical V2 QA suite runs and passes its defined rules | New release/pilot QA runs; see E-006/E-008 | **40/40 each verified; broader scientific validation outstanding** |
-| E-004 | MMM, MTA and experiment pipelines | See E-012 for executed Meridian fast restoration; MTA and independent geo-experiment analysis not yet implemented | **MMM partially verified; remaining studies unverified** |
+| E-004 | MMM, MTA and experiment pipelines | See E-012 for Meridian fast restoration and E-013 for saved MTA execution; geo-experiment analysis pending | **MMM fast restoration verified; MTA saved outputs inspected; scientific gates open** |
 
 ## Required evidence for technical completion
 - Exact commit/reference, environment or lockfile, seed, and reproduction command.
@@ -32,7 +32,7 @@ When new evidence is obtained, update this table and `docs/STATUS.md`. Keep unsu
 
 Full commands, environment and detailed qualifications: [Synthetic V2 audit](SYNTHETIC_V2_AUDIT.md).
 
-**Status correction to initial E-002/E-003:** The earlier table described the pre-recovery state. As of 2026-11-13, the generator has been recovered and fresh pilot execution verified; the released QA script has been rerun successfully. The complete multi-world power study and release regeneration have now been rerun; that historical statement is superseded for the exploratory MMM by E-012 below. No MTA fit is yet verified.
+**Status correction to initial E-002/E-003:** The earlier table described the pre-recovery state. As of 2026-11-13, the generator has been recovered and fresh pilot execution verified; the released QA script has been rerun successfully. The complete multi-world power study and release regeneration have now been rerun; that historical statement is superseded for the exploratory MMM by E-012 below. MTA exploratory saved execution is documented in E-013 below.
 
 
 ## E-010 and E-011 — Full reproducibility closeout
@@ -48,3 +48,10 @@ Full commands, environment and detailed qualifications: [Synthetic V2 audit](SYN
 - **Reproducibility detail:** The post-test change pins public inputs to immutable GitHub commit `5da3b61c19aeef8a722cc49eb617064ade990507`, which contains the same verified assets. The owner reports completing the updated Colab notebook after the URL change on 2026-11-22; no separate post-pin executed notebook was uploaded for independent output inspection.
 - **Limit:** Saved-posterior restoration is **not** independent full fitting; the maximum independently calculated rank-normalized R-hat ≈ 1.3781 indicates unresolved convergence issues. Model ROIs, national predictive fit, and optimization cannot be claimed as established causal effects. Full sampling and counterfactual-truth validation remain outstanding.
 - **Acceptance:** M3 exploratory execution and fast-restoration QA verified; full M3 scientific gate remains open.
+
+## E-013 — MTA exploratory notebook inspection (2026-11-28)
+
+- Source: owner-uploaded `03_MTA_Attribution.ipynb`, 865,912 bytes, SHA-256 `f630dbbccfc6d7b7ed7793e05ab9f1a3024ecd10ceee22ab88006e18a145e204`; companion HQ and technical handoffs dated 2026-11-28. Not yet public repository artifacts.
+- Observed 51 code cells with saved outputs, zero stored error outputs; 226,387 completed Markov episodes (75,515 converting); 86,450 identity-linked purchases of 125,056. Cell 48 shows attributed ROAS by ten specifications; cell 50 reports 18 CSV exports. Source and saved outputs inspected, not independently executed; CSV bytes not supplied.
+- Confirmed cell 33 assigns `orders = list(permutations(paid_channels))`; cell 38 requires `orders.dropna()`; cell 39 repairs the ledger and ran earlier than cell 38. Therefore saved outputs are not a clean top-to-bottom reproducibility proof. Fix and clean run required; clarify tie handling and distinct Markov/heuristic episode definitions before publication.
+- Notebook reports accounting and internal-consistency checks, but neither those checks nor assigned revenue establish causality. M4 exploratory execution accepted; [issue #7](https://github.com/rahitushar1/marketing-measurement-lab/issues/7) stays open. Next: M5 under [issue #8](https://github.com/rahitushar1/marketing-measurement-lab/issues/8).
