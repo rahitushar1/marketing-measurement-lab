@@ -1,8 +1,17 @@
 # Marketing Measurement Lab — Project Status
 
-Last verified: 2026-11-22
-**Portfolio technical focus:** M3 exploratory MMM publicly reproducible by saved-posterior restoration; M3 scientific acceptance remains **IN PROGRESS**.
+Last verified: 2026-11-28
+**Portfolio technical focus:** M3 exploratory public release and M4 exploratory implementation complete; full scientific gates remain open. M5 geo-incrementality and M6 triangulation are the immediate priorities.
 **Foundation track:** M0 continues in progress; native Projects board and V2 source integration are not complete.
+
+## 2026-11-28 — M4 exploratory MTA executed; M5 is next priority
+
+- **Evidence:** Owner-uploaded `03_MTA_Attribution.ipynb` (865,912 bytes; SHA-256 `f630dbbccfc6d7b7ed7793e05ab9f1a3024ecd10ceee22ab88006e18a145e204`), source and saved outputs inspected in HQ; 51/51 code cells output-bearing, zero stored error outputs. Notebook and accompanying HQ/technical handoffs are not yet public. No independent rerun or inspection of exported CSV bytes; final cell reports 18 CSV exports.
+- **Scope:** Same 120 pre-experiment weeks as MMM (2023-01-02 through 2025-04-21 exclusive), 48 geos, 125,056 purchases, $8,304,661.38 ledger revenue, $396,886.80 paid spend. 86,450 purchases identity-linked (69.13%).
+- **Executed:** First/last/linear/time-decay attribution; click-based Markov and presence benchmark; retrospective grouped logistic regression and exact grouped Shapley; impression, lookback, tracking and new/returning sensitivity.
+- **Findings:** Display leads attributed ROAS in all ten allocation specifications; Social leads exploratory MMM modeled average ROI. Social's linear attributed ROAS changes from 1.28x (clicks plus organic) to 16.76x (impressions included); Markov gives 3.96x. Paid-channel removal effects nearly vanish when termination is replaced by proportional rerouting. These are descriptive/model-dependent allocations, not causal lift.
+- **Publication blockers:** Cell 33 overwrites the orders DataFrame with permutation list; cell 38 accesses DataFrame before repair cell 39 (saved execution order differs). Rename permutation variable, clean fresh-runtime rerun, clarify episode/window and tie conventions, verify exports and portable approved inputs. Keep original notebook unchanged as evidence. Scientific M4 acceptance remains open under [#7](https://github.com/rahitushar1/marketing-measurement-lab/issues/7).
+- **Priority decision:** Freeze exploratory MTA modeling. Run M5 existing paired randomized Social on/off experiment under [#8](https://github.com/rahitushar1/marketing-measurement-lab/issues/8), then M6 aligned triangulation under [#9](https://github.com/rahitushar1/marketing-measurement-lab/issues/9) before upcoming measurement interviews. Defer expanded MTA tuning and foundation backlog; short MTA release cleanup can proceed separately. Preserve sealed truth until estimator and observed results are frozen. Do not represent this simulation as a real campaign.
 
 ## 2026-11-22 — M3 exploratory MMM published to main
 
@@ -11,7 +20,7 @@ Last verified: 2026-11-22
 - **After-run change:** The notebook's input reference was pinned from a mutable branch name to immutable GitHub commit `5da3b61c19aeef8a722cc49eb617064ade990507`; hashes and the same input asset blobs can be checked independently, but **the owner reports a subsequent successful Colab run with the pinned URL; no separate post-pin executed notebook has been archived**.
 - **Findings (exploratory):** National test R² ≈ 0.8803, test wMAPE ≈ 6.14%; Social mean modeled ROI ≈ 6.43×. The $396,900 historical fixed-budget scenario projects +$68,228 (+3.74%) modeled incremental revenue under Meridian's original default ±30% channel constraints.
 - **Scientific blockers:** Strict rank-normalized R-hat reaches ≈ 1.3781; full independent Bayesian refit, aligned synthetic counterfactual-truth comparison, and causal calibration are not complete. Prediction quality or official health score does **not** establish true channel incrementality. No simulated model output should be described as a live campaign result.
-- **Milestone state:** M3 **IN PROGRESS** (execution and fast restoration verified; all formal exit gates not met). M4 MTA, M5 independent geo-incrementality analysis, M6 triangulation remain separate planned efforts; M7 visibility may proceed on correctly labeled exploratory evidence.
+- **Milestone state:** M3 **IN PROGRESS** (execution and fast restoration verified; all formal exit gates not met). At that date M4 MTA, M5 independent geo-incrementality analysis and M6 triangulation remained planned; see the 2026-11-28 update above. M7 visibility may proceed on correctly labeled exploratory evidence.
 
 ## Earlier foundation and synthetic-V2 audit (verified 2026-11-13)
 
@@ -33,7 +42,7 @@ Last verified: 2026-11-22
 - **M0 historical V2 audit:** **COMPLETED** for archive recovery, saved and regenerated pilot QA, full multi-world validation, full-release byte reproduction. **Source integration into GitHub remains a separate M1 task** under [Issue #4](https://github.com/rahitushar1/marketing-measurement-lab/issues/4).
 - **Scientific limitations:** tests establish internal synthetic invariants, not real-market realism, model parameter recovery, lack of interference, or production deployment.
 - **ChatGPT UI Project instructions:** collaboration file read; UI application was not independently verified.
-- **MMM:** Exploratory fit and public-input fast restoration verified 2026-11-22 (see current update above). **MTA and independent geo-experiment estimates:** not yet verified.
+- **MMM:** Exploratory fit and public-input fast restoration verified 2026-11-22 (see current update above). **MTA:** saved exploratory execution inspected; independent clean run/public release pending. **Geo-experiment estimates:** pending.
 
 ## Milestone table
 | Milestone | State | Next gate |
@@ -42,17 +51,17 @@ Last verified: 2026-11-22
 | M1 Unified synthetic DGP | **Verified source candidate, not yet imported** | Commit source, tests, environment and reproducibility |
 | M2 QA automation | **Prior V2 QA verified, CI not implemented** | Review independent tests and establish CI |
 | M3 MMM | **In progress — public fast restoration verified** | Resolve convergence, independent full refit, aligned synthetic truth evaluation |
-| M4 MTA | Planned | Reproducible attribution/bias study |
-| M5 Incrementality | Planned | Simulated geo inference and uncertainty |
-| M6 Triangulation | Planned | Aligned estimands and decision case |
-| M7 Publication + practitioner feedback | **In progress** | Merge reviewed M3 case study; publish evidence-based outreach; gather feedback |
+| M4 MTA | **Exploratory execution complete; scientific gate open** | Correct cell-order bug, clean rerun, portable release |
+| M5 Incrementality | **Next — P0** | Freeze design, estimate randomized Social lift and iROAS |
+| M6 Triangulation | **Next after M5 — P0** | Align estimands, uncertainty, synthetic truth and decision case |
+| M7 Publication + practitioner feedback | **In progress** | M3 merged; prepare M4/M5/M6 portfolio and interview narrative |
 
 ## Priority queue
-0. **M3 published exploratory case study:** [PR #12](https://github.com/rahitushar1/marketing-measurement-lab/pull/12) merged to `main` on 2026-11-22 (merge commit `f31df3e74dbb3dc96099373175364224a6531331`). Continue scientific follow-up in [Issue #6](https://github.com/rahitushar1/marketing-measurement-lab/issues/6): posterior mixing, independent refit, synthetic ground truth comparison.
-1. **P0 Technical:** prepare reviewed [M1 V2 source import #4](https://github.com/rahitushar1/marketing-measurement-lab/issues/4); historical reproduction verified, do not rebuild blindly.
-2. **P1 Project management:** owner creates [native Projects board #3](https://github.com/rahitushar1/marketing-measurement-lab/issues/3); link verified board URL and import issues.
-3. **P1 Technical:** establish [M2 independent QA/CI #5](https://github.com/rahitushar1/marketing-measurement-lab/issues/5) after source import.
-4. **P1 Visibility:** deliver initial technically accurate publication through [M7 #10](https://github.com/rahitushar1/marketing-measurement-lab/issues/10) after a reproducible source release.
+1. **P0:** [M5 geo incrementality #8](https://github.com/rahitushar1/marketing-measurement-lab/issues/8): existing 24 randomized pairs, Social on/off; freeze analyst-visible plan, paired inference, uncertainty, spend contrast, then aligned truth.
+2. **P0:** [M6 triangulation #9](https://github.com/rahitushar1/marketing-measurement-lab/issues/9): compare historical MMM and MTA with experiment evidence without equating estimands; prepare interview-ready decision case.
+3. **P1:** [M4 #7](https://github.com/rahitushar1/marketing-measurement-lab/issues/7): minimal notebook repair, clean rerun, portability and release after review. No additional attribution optimization required for immediate core milestone.
+4. **P1:** [M7 #10](https://github.com/rahitushar1/marketing-measurement-lab/issues/10): publish reviewed exploratory evidence and prepare interview summary; preserve limitations.
+5. **Deferred:** [M3 #6](https://github.com/rahitushar1/marketing-measurement-lab/issues/6) full convergence/refit and truth validation; [M1 #4](https://github.com/rahitushar1/marketing-measurement-lab/issues/4) V2 source integration, [M2 #5](https://github.com/rahitushar1/marketing-measurement-lab/issues/5) CI and [M0 #3](https://github.com/rahitushar1/marketing-measurement-lab/issues/3) Projects board.
 
 ## Durable documents
 - [Charter](PROJECT_CHARTER.md), [roadmap](ROADMAP.md), [acceptance criteria](ACCEPTANCE_CRITERIA.md)
